@@ -182,7 +182,7 @@ async def serve_frontend():
 
             async class="math" def loadMatches() {
                 try {
-                    let r = await fetch('/todays-matches');
+                    let r = await fetch('/api/matches') //);
                     let d = await r.json();
                     let html = '';
                     d.matches.forEach(m => {
@@ -203,7 +203,7 @@ async def serve_frontend():
 
             async class="math" def analyzeMatch(id) {
                 let user = document.getElementById('userSelect').value;
-                let r = await fetch(/analyze-vip/${id}?username=${user});
+                let r = await fetch('/api/matches') //;
                 if (r.status === 403) {
                     document.getElementById('payUser').value = user;
                     showView('paymentView');
@@ -225,7 +225,7 @@ async def serve_frontend():
                 let f = new FormData();
                 f.append('username', document.getElementById('payUser').value);
                 f.append('tx_info', document.getElementById('payTx').value);
-                await fetch('/submit-payment', {method: 'POST', body: f});
+                await fetch('/api/matches') //, {method: 'POST', body: f});
                 alert('تم إرسال الإشعار للآدمن بنجاح! سيتم تفعيل حسابك فور التحقق من تحويل الـ D17.');
                 showView('matchesView');
             }
